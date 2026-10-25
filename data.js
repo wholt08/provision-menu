@@ -552,8 +552,8 @@ window.PROVISION_DATA = {
       "isReconstructed": false,
       "isProvisionOriginal": true,
       "source": "Provision Classic",
-      "timesCooked": 25,
-      "lastCookedDate": "2026-10-23",
+      "timesCooked": 26,
+      "lastCookedDate": "2026-10-24",
       "firstCookedDate": "2025-07-16"
     },
     {
