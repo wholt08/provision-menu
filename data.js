@@ -2,6 +2,85 @@
 window.PROVISION_DATA = {
   "recipes": [
     {
+      "id": "prov-protein-pancakes-sausage",
+      "title": "Protein Pancakes & Chicken Sausage",
+      "author": "Provision Classic",
+      "reelUrl": "",
+      "category": "breakfast",
+      "macros": {
+        "calories": 478,
+        "protein": 43,
+        "carbs": 53,
+        "fat": 11
+      },
+      "tags": [
+        "Healthified Comfort",
+        "High Protein",
+        "Main Rotation",
+        "Never Made Yet",
+        "Provision Original"
+      ],
+      "ingredients": [
+        "1 serving (~1/2 cup) Simple Truth Protein Pancake Mix (210 cal, 15g P, 30g C, 3g F)",
+        "1/3 to 1/2 cup Kroger Carbmaster Milk (30 cal, 5.5g P, 1.5g C, 0g F)",
+        "1 serving (3 tbsp) liquid egg whites (25 cal, 5g P, 0g C, 0g F)",
+        "~1/3 cup blueberries (28 cal, 0.5g P, 7g C, 0g F)",
+        "~3 servings (6 tbsp) Kroger Sugar-Free Syrup (45 cal, 0g P, 12g C, 0g F)",
+        "2 links (1 serving) Trader Joe's Chicken Sausages (140 cal, 14g P, 2g C, 8g F)"
+      ],
+      "instructions": [
+        "Whisk Simple Truth Protein Pancake Mix with Kroger Carbmaster Milk and liquid egg whites until smooth.",
+        "Fold in blueberries (or dot them onto the batter on the griddle) and cook pancakes until golden on both sides.",
+        "Brown Trader Joe's Chicken Sausages in a skillet or air fryer until heated through.",
+        "Serve pancakes with Kroger Sugar-Free Syrup alongside the chicken sausages."
+      ],
+      "notes": "~40g\u201345.5g Protein \u00b7 ~478 kcal \u00b7 ~52.5g Carbs \u00b7 ~11g Fat",
+      "isReconstructed": false,
+      "isProvisionOriginal": true,
+      "source": "Provision Classic",
+      "mainRotation": "Breakfast",
+      "timesCooked": 0,
+      "lastCookedDate": null,
+      "firstCookedDate": null
+    },
+    {
+      "id": "prov-eggs-english-muffin",
+      "title": "Eggs & English Muffin",
+      "author": "Provision Classic",
+      "reelUrl": "",
+      "category": "breakfast",
+      "macros": {
+        "calories": null,
+        "protein": null,
+        "carbs": null,
+        "fat": null
+      },
+      "tags": [
+        "Main Rotation",
+        "Never Made Yet",
+        "Provision Original",
+        "Quick (<20m)"
+      ],
+      "ingredients": [
+        "English muffin, toasted",
+        "eggs (fried, scrambled, or poached)",
+        "liquid egg whites (optional protein boost)",
+        "cheese or butter (optional)"
+      ],
+      "instructions": [
+        "Toast the English muffin until crisp and golden.",
+        "Cook eggs to preference (adding egg whites if boosting protein) and serve on or alongside the toasted English muffin."
+      ],
+      "notes": "Breakfast main rotation",
+      "isReconstructed": false,
+      "isProvisionOriginal": true,
+      "source": "Provision Classic",
+      "mainRotation": "Breakfast",
+      "timesCooked": 0,
+      "lastCookedDate": null,
+      "firstCookedDate": null
+    },
+    {
       "id": "prov-greek-yogurt-power-bowl",
       "title": "Greek Yogurt Power Bowl",
       "author": "Provision Classic",
@@ -122,18 +201,19 @@ window.PROVISION_DATA = {
         "Healthified Comfort",
         "High Protein",
         "High Rotation (5+)",
+        "Main Rotation",
         "Provision Original"
       ],
       "ingredients": [
-        "flour tortilla",
+        "Carb Balance tortilla",
         "2 eggs + 2 egg whites",
-        "turkey sausage",
+        "turkey or chicken sausage",
         "jalape\u00f1os",
         "onion",
         "house salsa"
       ],
       "instructions": [
-        "Clean and filling. Eggs, turkey sausage, jalape\u00f1os, onion, and salsa in one large flour tortilla. The egg white blend stretches the protein without adding much fat. One tortilla keeps the carbs honest."
+        "Clean and filling. Eggs, turkey or chicken sausage, jalape\u00f1os, onion, and salsa wrapped in a Carb Balance tortilla. The egg white blend stretches the protein without adding much fat."
       ],
       "notes": "30g Protein \u00b7 410 cal",
       "isReconstructed": false,
@@ -141,7 +221,8 @@ window.PROVISION_DATA = {
       "source": "Provision Classic",
       "timesCooked": 24,
       "lastCookedDate": "2026-10-07",
-      "firstCookedDate": "2025-07-19"
+      "firstCookedDate": "2025-07-19",
+      "mainRotation": "Breakfast"
     },
     {
       "id": "prov-avocado-toast-upgraded",
@@ -158,6 +239,7 @@ window.PROVISION_DATA = {
       "tags": [
         "High Protein",
         "High Rotation (5+)",
+        "Main Rotation",
         "Provision Original"
       ],
       "ingredients": [
@@ -176,7 +258,8 @@ window.PROVISION_DATA = {
       "source": "Provision Classic",
       "timesCooked": 46,
       "lastCookedDate": "2026-10-22",
-      "firstCookedDate": "2025-07-11"
+      "firstCookedDate": "2025-07-11",
+      "mainRotation": "Breakfast"
     },
     {
       "id": "prov-greek-yogurt-bowl",
@@ -270,16 +353,20 @@ window.PROVISION_DATA = {
         "Chicken",
         "High Protein",
         "High Rotation (5+)",
+        "Main Rotation",
         "Provision Original"
       ],
       "ingredients": [
-        "flour tortilla",
+        "Carb Balance tortilla",
         "4oz baked chicken",
-        "Greek yogurt sauce",
-        "low-fat cottage cheese"
+        "cheese",
+        "lettuce",
+        "tomato",
+        "Greek yogurt / house sauce",
+        "side of low-fat cottage cheese"
       ],
       "instructions": [
-        "Baked or rotisserie chicken with a Greek yogurt sauce \u2014 mustard, hot sauce, spices \u2014 that genuinely beats mayo. Adds protein, cuts fat, tastes better. Cottage cheese side included. Make a batch of the sauce, keep it all week."
+        "Baked chicken with cheese, lettuce, tomato, and a Greek yogurt or house sauce wrapped in a Carb Balance tortilla, served with a side of low-fat cottage cheese."
       ],
       "notes": "42g Protein \u00b7 435 cal",
       "isReconstructed": false,
@@ -287,7 +374,8 @@ window.PROVISION_DATA = {
       "source": "Provision Classic",
       "timesCooked": 92,
       "lastCookedDate": "2026-10-22",
-      "firstCookedDate": "2025-07-13"
+      "firstCookedDate": "2025-07-13",
+      "mainRotation": "Lunch"
     },
     {
       "id": "prov-turkey-wrap",
@@ -417,6 +505,7 @@ window.PROVISION_DATA = {
       },
       "tags": [
         "Chicken",
+        "Dinner Staple",
         "Healthified Comfort",
         "High Protein",
         "High Rotation (5+)",
@@ -437,7 +526,8 @@ window.PROVISION_DATA = {
       "source": "Provision Classic",
       "timesCooked": 12,
       "lastCookedDate": "2026-10-13",
-      "firstCookedDate": "2025-08-22"
+      "firstCookedDate": "2025-08-22",
+      "mainRotation": "Dinner Staple"
     },
     {
       "id": "prov-turkey-taco-bowl",
@@ -570,7 +660,9 @@ window.PROVISION_DATA = {
       },
       "tags": [
         "Chicken",
+        "Dinner Staple",
         "High Protein",
+        "One Pan / Low Cleanup",
         "Provision Original"
       ],
       "ingredients": [
@@ -583,7 +675,7 @@ window.PROVISION_DATA = {
         "jalape\u00f1o"
       ],
       "instructions": [
-        "Chicken or steak strips, bell peppers, caramelized onion. Flour tortillas, fresh guac, salsa, jalape\u00f1o. The highest-calorie dinner we serve \u2014 save it for active days. The protein is great, but this is a high-budget meal. Plan accordingly."
+        "Sheet pan chicken or steak strips, bell peppers, and caramelized onion. Served with flour tortillas, fresh guac, salsa, and jalape\u00f1o. High-protein, higher-calorie dinner \u2014 plan accordingly."
       ],
       "notes": "45g Protein \u00b7 850 cal",
       "isReconstructed": false,
@@ -591,7 +683,8 @@ window.PROVISION_DATA = {
       "source": "Provision Classic",
       "timesCooked": 4,
       "lastCookedDate": "2026-06-10",
-      "firstCookedDate": "2026-01-13"
+      "firstCookedDate": "2026-01-13",
+      "mainRotation": "Dinner Staple"
     },
     {
       "id": "prov-chicken-tikka-masala",

@@ -3,7 +3,7 @@
 // Cache-First for static UI assets, Network-First for data.js
 // ==============================================================================
 
-const CACHE_NAME = 'provision-app-v2';
+const CACHE_NAME = 'provision-app-v3';
 
 const SHELL_ASSETS = [
   './',

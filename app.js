@@ -33,6 +33,7 @@
     navToggle: document.getElementById('navToggle'),
     mobileNavList: document.getElementById('mobileNavList'),
     recipesTabCount: document.getElementById('recipesTabCount'),
+    heroTotalRecipes: document.getElementById('heroTotalRecipes'),
     favsTabCount: document.getElementById('favsTabCount'),
     rouletteNavBtn: document.getElementById('rouletteNavBtn'),
     heroRouletteBtn: document.getElementById('heroRouletteBtn'),
@@ -130,6 +131,7 @@
     const provCount = state.recipes.filter(r => r.isProvisionOriginal).length;
 
     if (el.recipesTabCount) el.recipesTabCount.textContent = totalCount;
+    if (el.heroTotalRecipes) el.heroTotalRecipes.textContent = totalCount;
     if (el.sourceCountAll) el.sourceCountAll.textContent = totalCount;
     if (el.sourceCountIg) el.sourceCountIg.textContent = igCount;
     if (el.sourceCountProv) el.sourceCountProv.textContent = provCount;
@@ -293,6 +295,8 @@
 
   function renderTagFilters() {
     const popularTags = [
+      'Main Rotation',
+      'Dinner Staple',
       'High Protein',
       'High Rotation (5+)',
       'Never Made Yet',
@@ -412,8 +416,14 @@
       case 'random':
         return sorted.sort(() => Math.random() - 0.5);
       default:
-        // Default: Provision Originals first, then high protein, then standard
+        // Default: Main Rotation first, then Dinner Staples, then Provision Originals, then high protein
         return sorted.sort((a, b) => {
+          const rotRank = (r) => {
+            if (!r.mainRotation) return 0;
+            return r.mainRotation === 'Dinner Staple' ? 1 : 2;
+          };
+          const rankDiff = rotRank(b) - rotRank(a);
+          if (rankDiff !== 0) return rankDiff;
           if (a.isProvisionOriginal && !b.isProvisionOriginal) return -1;
           if (!a.isProvisionOriginal && b.isProvisionOriginal) return 1;
           return (b.macros?.protein || 0) - (a.macros?.protein || 0);
@@ -560,8 +570,18 @@
       cookBadgeHtml = `<span class="card-cook-badge badge-never" title="Never logged in your food journal yet!">✨ Never Made</span>`;
     }
 
+    // Main Rotation / Dinner Staple badge
+    let rotationBadgeHtml = '';
+    if (recipe.mainRotation) {
+      if (recipe.mainRotation === 'Dinner Staple') {
+        rotationBadgeHtml = `<span class="card-rotation-badge badge-staple" title="Go-to dinner staple">⭐ Dinner Staple</span>`;
+      } else {
+        rotationBadgeHtml = `<span class="card-rotation-badge badge-main-rotation" title="Main ${escapeHtml(recipe.mainRotation)} Rotation">🔄 ${escapeHtml(recipe.mainRotation)} Rotation</span>`;
+      }
+    }
+
     const tagsHtml = (recipe.tags || [])
-      .filter(t => t !== 'High Rotation (5+)' && t !== 'Never Made Yet')
+      .filter(t => t !== 'High Rotation (5+)' && t !== 'Never Made Yet' && t !== 'Main Rotation' && t !== 'Dinner Staple')
       .slice(0, 3)
       .map(t => `<span class="card-tag-pill">${t}</span>`)
       .join('');
@@ -590,7 +610,8 @@
                 </svg>
               </button>
             </div>
-            <div>
+            <div style="display: flex; gap: 0.4rem; align-items: center; flex-wrap: wrap;">
+              ${rotationBadgeHtml}
               ${cookBadgeHtml}
             </div>
           </div>
@@ -631,6 +652,7 @@
                   ${escapeHtml(authorText)}
                 </span>
               `}
+              ${rotationBadgeHtml}
               ${cookBadgeHtml}
             </div>
             <button class="card-fav-btn ${isFav ? 'favorited' : ''}" title="${isFav ? 'Remove from favorites' : 'Save to favorites'}">
@@ -803,6 +825,13 @@
 
     // Populate macros
     el.modalMacrosRow.innerHTML = '';
+    if (recipe.mainRotation) {
+      if (recipe.mainRotation === 'Dinner Staple') {
+        el.modalMacrosRow.innerHTML += `<span class="card-rotation-badge badge-staple">⭐ Dinner Staple</span>`;
+      } else {
+        el.modalMacrosRow.innerHTML += `<span class="card-rotation-badge badge-main-rotation">🔄 ${escapeHtml(recipe.mainRotation)} Rotation</span>`;
+      }
+    }
     if (recipe.macros) {
       if (recipe.macros.protein) {
         el.modalMacrosRow.innerHTML += `<span class="modal-macro-stat">💪 ${recipe.macros.protein}g Protein</span>`;

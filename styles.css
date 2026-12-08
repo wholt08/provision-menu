@@ -1731,6 +1731,33 @@ footer {
   color: var(--muted);
 }
 
+/* Main Meal Rotation & Staple Badges */
+.card-rotation-badge {
+  font-size: 0.65rem;
+  letter-spacing: 0.06em;
+  padding: 0.2rem 0.55rem;
+  border-radius: 4px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  text-transform: uppercase;
+}
+
+.badge-main-rotation {
+  background: rgba(96, 165, 250, 0.16);
+  border: 1px solid rgba(96, 165, 250, 0.48);
+  color: #93c5fd;
+  box-shadow: 0 0 12px rgba(96, 165, 250, 0.18);
+}
+
+.badge-staple {
+  background: rgba(167, 139, 250, 0.16);
+  border: 1px solid rgba(167, 139, 250, 0.45);
+  color: #c4b5fd;
+  box-shadow: 0 0 12px rgba(167, 139, 250, 0.16);
+}
+
 /* Modal History Banner */
 .modal-history-banner {
   background: var(--gold-glow);
